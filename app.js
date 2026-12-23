@@ -2,8 +2,21 @@
   const M = window.Marquesina, $ = id => document.getElementById(id);
   const COLORS = { ambar: '#ffb020', rojo: '#ff4438', verde: '#3dff7c', celeste: '#5cc8ff', rosa: '#ff6ad5', blanco: '#ffffff' };
   const SPEEDS = { lenta: 12, media: 20, rapida: 32 };
-  const cfg = { t: '¡Vamos arriba!', n: 4, v: 'media', c: 'ambar' };
+  const cfg = { t: window.IDIOMAS.en.sample, n: 4, v: 'media', c: 'ambar' };
   let offset = 0, nudge = 0, place = null, playing = false, cols = [], lock = null, last = '';
+  const L = window.IDIOMAS;
+  let lang = 'en', reloj = 'syncing', owner = false;
+  try { if (Object.hasOwn(L, localStorage.getItem('lang'))) lang = localStorage.getItem('lang'); } catch (e) { /* sin almacenamiento */ }
+  const T = k => L[lang][k];
+  function translate() {
+    document.documentElement.lang = lang; document.title = T('pageTitle'); $('idioma').value = lang;
+    document.querySelector('meta[name=description]').content = T('pageDesc');
+    document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); });
+    document.querySelectorAll('[data-a]').forEach(e => e.setAttribute('aria-label', T(e.dataset.a)));
+    $('reloj').textContent = T(reloj);
+    $('sala-titulo').textContent = T(owner ? 'inviteTitle' : 'joinTitle');
+    [...$('lugares').children].forEach((b, i) => b.setAttribute('aria-label', T('spot')(i + 1)));
+  }
   const now = () => Date.now() + offset + nudge;
 
   function readHash() {
@@ -13,9 +26,10 @@
     cfg.n = Math.min(20, Math.max(2, parseInt(p.get('n'), 10) || 4));
     cfg.v = Object.hasOwn(SPEEDS, p.get('v')) ? p.get('v') : 'media';
     cfg.c = Object.hasOwn(COLORS, p.get('c')) ? p.get('c') : 'ambar';
+    if (Object.hasOwn(L, p.get('l'))) lang = p.get('l');
     return true;
   }
-  const link = () => location.href.split('#')[0].split('?')[0] + '#' + new URLSearchParams({ t: M.clean(cfg.t), n: cfg.n, v: cfg.v, c: cfg.c });
+  const link = () => location.href.split('#')[0].split('?')[0] + '#' + new URLSearchParams({ t: M.clean(cfg.t), n: cfg.n, v: cfg.v, c: cfg.c, l: lang });
 
   function show(id) {
     for (const s of ['crear', 'sala', 'pantalla']) $(s).hidden = s !== id;
@@ -72,7 +86,7 @@
 
   /* ---------- hora común ---------- */
   async function syncClock() {
-    const samples = [], el = $('reloj');
+    const samples = [];
     try {
       for (let i = 0; i < 10; i++) {
         const sent = Date.now(), r = await fetch(location.pathname + '?hora=' + sent + i, { method: 'HEAD', cache: 'no-store' });
@@ -82,8 +96,9 @@
       }
     } catch (e) { /* sin red: queda el reloj del celular */ }
     const c = samples.length >= 5 ? M.clockOffset(samples) : null;
-    if (c && c.error < 400) { offset = c.offset; el.textContent = 'Hora ajustada. Listo para arrancar.'; }
-    else el.textContent = 'Usando la hora del celular. Si ves un salto, tocá la pantalla y ajustalo.';
+    if (c && c.error < 400) { offset = c.offset; reloj = 'synced'; }
+    else reloj = 'local';
+    $('reloj').textContent = T(reloj);
   }
 
   /* ---------- crear ---------- */
@@ -93,7 +108,7 @@
     $('menos').disabled = cfg.n <= 2; $('mas').disabled = cfg.n >= 20;
     const ok = M.clean(cfg.t).length > 0; $('listo').disabled = !ok;
     const raw = [...cfg.t.replace(/\uFE0F/g, '')].filter(c => c.trim() && !M.clean(c));
-    $('aviso').textContent = raw.length ? 'Esto no se puede mostrar en LED: ' + [...new Set(raw)].join(' ') : '';
+    $('aviso').textContent = raw.length ? T('unsupported') + [...new Set(raw)].join(' ') : '';
   }
   $('texto').addEventListener('input', e => { cfg.t = e.target.value; update(); });
   $('menos').onclick = () => { cfg.n--; update(); };
@@ -106,35 +121,37 @@
   });
 
   /* ---------- sala ---------- */
-  function openRoom(owner) {
-    playing = false; update();
-    $('sala-titulo').textContent = owner ? 'Sumá a los demás' : 'Te sumaste a la fila';
-    $('sala-texto').textContent = M.clean(cfg.t);
-    $('invitar').open = owner;
+  function drawQr() {
     const q = qrcode(0, 'M'); q.addData(link()); q.make();
     $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
+  }
+  function openRoom(own) {
+    owner = own; playing = false; update();
+    $('sala-texto').textContent = M.clean(cfg.t);
+    $('invitar').open = owner;
+    drawQr();
     const box = $('lugares'); box.textContent = '';
     for (let i = 0; i < cfg.n; i++) {
       const b = document.createElement('button');
-      b.type = 'button'; b.textContent = i + 1; b.setAttribute('aria-label', 'Lugar ' + (i + 1));
+      b.type = 'button'; b.textContent = i + 1; 
       b.onclick = () => play(i); box.append(b);
     }
-    show('sala');
+    translate(); show('sala');
   }
   $('compartir').onclick = async () => {
     const b = $('compartir');
     try {
-      if (navigator.share) return await navigator.share({ title: 'Marquesina en fila', text: 'Sumate a la marquesina:', url: link() });
-      await navigator.clipboard.writeText(link()); b.textContent = 'Link copiado';
+      if (navigator.share) return await navigator.share({ title: 'Phone Marquee', text: T('shareText'), url: link() });
+      await navigator.clipboard.writeText(link()); b.textContent = T('copied');
     } catch (e) { if (e.name !== 'AbortError') { $('link').hidden = false; $('link').value = link(); $('link').select(); } return; }
-    setTimeout(() => { b.textContent = 'Compartir link'; }, 2000);
+    setTimeout(() => { b.textContent = T('share'); }, 2000);
   };
   $('editar').onclick = () => { history.pushState(null, '', location.pathname); openForm(); };
 
   /* ---------- pantalla ---------- */
   async function wake() { try { lock = await navigator.wakeLock.request('screen'); } catch (e) { /* no disponible */ } }
   function play(i) {
-    place = i; playing = true; last = ''; $('panel').hidden = true; $('lugar').textContent = `Lugar ${i + 1} de ${cfg.n}`;
+    place = i; playing = true; last = ''; $('panel').hidden = true; $('lugar').textContent = T('spotOf')(i + 1, cfg.n);
     show('pantalla'); wake();
     const p = document.documentElement.requestFullscreen; if (p) p.call(document.documentElement).catch(() => {});
   }
@@ -150,12 +167,20 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && playing) wake(); });
 
   function openForm() {
-    playing = false; $('texto').value = cfg.t; update();
+    playing = false; $('texto').value = cfg.t; translate(); update();
     document.querySelector(`[name=vel][value=${cfg.v}]`).checked = true;
     document.querySelector(`[name=color][value=${cfg.c}]`).checked = true;
     show('crear');
   }
+  $('idioma').addEventListener('change', e => {
+    const old = T('sample'); lang = e.target.value;
+    try { localStorage.setItem('lang', lang); } catch (err) { /* sin almacenamiento */ }
+    if (!$('crear').hidden && cfg.t === old) { cfg.t = T('sample'); $('texto').value = cfg.t; }
+    if (!$('sala').hidden) { history.replaceState(null, '', link()); drawQr(); $('link').value = link(); }
+    translate(); update();
+  });
   function route() { if (playing) stop(); if (readHash()) openRoom(false); else openForm(); }
   addEventListener('popstate', route);
+  if (!readHash()) cfg.t = T('sample');
   route(); syncClock();
 })();
