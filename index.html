@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marquesina LED en varios celulares | Marquesina en fila</title>
+<meta name="description" content="Poné varios celulares en fila y hacé pasar un cartel LED de uno al otro. Gratis, sin instalar nada: se comparte con un QR.">
+<meta property="og:title" content="Marquesina en fila">
+<meta property="og:description" content="Un cartel LED que pasa de un celular al otro. Escaneá, elegí tu lugar y levantalo.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#121018">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23121018'/><g fill='%23ffb020'><circle cx='8' cy='16' r='3'/><circle cx='16' cy='16' r='3'/><circle cx='24' cy='16' r='3'/></g></svg>">
+<style>
+:root{--fondo:#121018;--panel:#1e1b28;--linea:#4b465c;--texto:#f3f0fa;--suave:#b5aec8;--luz:#ffb020;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--fondo);color:var(--texto);font:1.0625rem/1.5 system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:1.25rem 1.125rem 3rem}
+.marca{font-weight:700;color:var(--luz);margin:0}
+h1{font-size:clamp(1.75rem,6.5vw,2.75rem);line-height:1.1;letter-spacing:-.02em;margin:1.25rem 0 .5rem;text-wrap:balance}
+h2{font-size:1.25rem;margin:2rem 0 .5rem}p{margin:.25rem 0 1rem;max-width:60ch}.suave{color:var(--suave)}
+#vista{display:block;width:100%;height:clamp(76px,20vw,150px);margin:1.25rem 0}
+label,legend{font-weight:600;padding:0}fieldset{border:0;margin:1.5rem 0 0;padding:0}
+input[type=text],#link{width:100%;font:inherit;font-size:1.25rem;color:inherit;background:var(--panel);border:1px solid var(--linea);border-radius:10px;padding:.75rem .875rem;margin-top:.375rem}
+#aviso{min-height:1.5rem;margin:.25rem 0 0;color:var(--luz);font-size:.9375rem}
+button{font:inherit;font-weight:600;color:inherit;background:var(--panel);border:1px solid var(--linea);border-radius:10px;min-height:48px;padding:.5rem 1rem;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+.fuerte{background:var(--luz);border-color:var(--luz);color:#1d1300;width:100%;min-height:56px;font-size:1.125rem;margin-top:1.75rem}
+:focus-visible{outline:3px solid #5cc8ff;outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.5rem}
+#num{min-width:3rem;text-align:center;font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.op{position:relative}.op input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.op span{display:grid;place-items:center;min-height:48px;min-width:48px;padding:0 1rem;border:1px solid var(--linea);border-radius:10px;background:var(--panel);font-weight:600}
+.op input:checked+span{border-color:var(--texto);box-shadow:inset 0 0 0 1px var(--texto)}
+.op input:focus-visible+span{outline:3px solid #5cc8ff;outline-offset:2px}
+.tono span{padding:0}.tono i{width:24px;height:24px;border-radius:50%;background:var(--c)}
+#lugares{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:.5rem}
+#lugares button{min-height:64px;font-size:1.5rem}
+#sala-texto{color:var(--luz);font-weight:700;font-size:1.25rem;overflow-wrap:anywhere}
+#qr{background:#fff;border-radius:12px;width:min(100%,280px);margin:1rem 0;overflow:hidden}#qr svg{display:block;width:100%;height:auto}
+details{border-top:1px solid var(--linea);margin-top:2rem;padding-top:1rem}summary{font-weight:600;font-size:1.25rem;cursor:pointer;min-height:44px}
+#pantalla{position:fixed;inset:0;background:#000}#led{display:block;width:100%;height:100%;cursor:pointer}
+#panel{position:absolute;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94%,26rem);background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:.875rem}
+#panel .fila{justify-content:space-between;margin:.5rem 0}#panel p{margin:0}#ajuste{font-variant-numeric:tabular-nums}
+.en-pantalla{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+  <section id="crear">
+    <p class="marca">Marquesina en fila</p>
+    <h1>Un cartel que pasa de un celular al otro</h1>
+    <p class="suave">Escribí el texto, pasá el QR y pónganse en fila. No hay que instalar nada.</p>
+    <canvas id="vista" role="img" aria-label="Vista previa: el texto pasa por una fila de celulares"></canvas>
+    <form id="form">
+      <label for="texto">Texto del cartel</label>
+      <input id="texto" type="text" maxlength="80" autocomplete="off" enterkeyhint="done">
+      <p id="aviso" role="status"></p>
+      <fieldset><legend>Celulares en la fila</legend>
+        <div class="fila"><button type="button" id="menos" aria-label="Un celular menos">−</button><output id="num">4</output><button type="button" id="mas" aria-label="Un celular más">+</button></div></fieldset>
+      <fieldset><legend>Velocidad</legend><div class="fila">
+        <label class="op"><input type="radio" name="vel" value="lenta"><span>Lenta</span></label>
+        <label class="op"><input type="radio" name="vel" value="media"><span>Media</span></label>
+        <label class="op"><input type="radio" name="vel" value="rapida"><span>Rápida</span></label></div></fieldset>
+      <fieldset><legend>Color</legend><div class="fila">
+        <label class="op tono" style="--c:#ffb020"><input type="radio" name="color" value="ambar" aria-label="Ámbar"><span><i></i></span></label>
+        <label class="op tono" style="--c:#ff4438"><input type="radio" name="color" value="rojo" aria-label="Rojo"><span><i></i></span></label>
+        <label class="op tono" style="--c:#3dff7c"><input type="radio" name="color" value="verde" aria-label="Verde"><span><i></i></span></label>
+        <label class="op tono" style="--c:#5cc8ff"><input type="radio" name="color" value="celeste" aria-label="Celeste"><span><i></i></span></label>
+        <label class="op tono" style="--c:#ff6ad5"><input type="radio" name="color" value="rosa" aria-label="Rosa"><span><i></i></span></label>
+        <label class="op tono" style="--c:#fff"><input type="radio" name="color" value="blanco" aria-label="Blanco"><span><i></i></span></label></div></fieldset>
+      <button class="fuerte" id="listo">Crear marquesina</button>
+    </form>
+    <!-- ANUNCIOS: el bloque va acá, solo en esta pantalla. Nunca dentro de #pantalla. -->
+  </section>
+
+  <section id="sala" hidden>
+    <p class="marca">Marquesina en fila</p>
+    <h1 id="sala-titulo"></h1>
+    <p id="sala-texto"></p>
+    <h2>¿Qué lugar te toca?</h2>
+    <p class="suave">El 1 es el de más a la izquierda, visto por quien lee el cartel. Tocá tu número y poné el celular acostado.</p>
+    <div id="lugares"></div>
+    <p class="suave" id="reloj" role="status" style="margin-top:1rem">Ajustando la hora…</p>
+    <details id="invitar"><summary>Invitar con QR o link</summary>
+      <div id="qr" role="img" aria-label="Código QR para sumarse"></div>
+      <button type="button" id="compartir">Compartir link</button>
+      <input id="link" hidden readonly aria-label="Link para compartir"></details>
+    <p style="margin-top:2rem"><button type="button" id="editar">Armar otro cartel</button></p>
+  </section>
+</main>
+<section id="pantalla" hidden>
+  <canvas id="led" role="img" aria-label="Marquesina en marcha. Tocá para ver los controles."></canvas>
+  <div id="panel" hidden>
+    <p><strong id="lugar"></strong></p>
+    <div class="fila"><button type="button" id="atrasar">Atrasar</button><span id="ajuste">0 ms</span><button type="button" id="adelantar">Adelantar</button></div>
+    <button type="button" id="salir" style="width:100%">Salir</button>
+  </div>
+</section>
+<noscript>Esta página necesita JavaScript.</noscript>
+<script src="qrcode.js"></script><script src="marquesina.js"></script><script src="app.js"></script>
+</body>
+</html>
