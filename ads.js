@@ -1,9 +1,9 @@
-// Anuncios de Google AdSense. Con CLIENT vacío no se carga nada ni se guardan cookies.
-// Al activarlos: completar CLIENT ('ca-pub-…') y SLOTS, y crear /ads.txt con la línea que da AdSense.
+// Anuncios de Google AdSense. Mientras SLOTS esté vacío no se carga nada ni se guardan cookies.
+// Para activarlos: completar SLOTS con los números de los bloques creados en AdSense.
 (function () {
-  const CLIENT = '';
+  const CLIENT = 'ca-pub-3874096224702184';
   const SLOTS = { home: '', article: '' };
-  if (!CLIENT) return;
+  if (!Object.values(SLOTS).some(Boolean)) return;
   const s = document.createElement('script');
   s.async = true; s.crossOrigin = 'anonymous';
   s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CLIENT;

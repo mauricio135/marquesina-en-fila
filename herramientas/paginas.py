@@ -148,6 +148,7 @@ for (key, lang), (title, desc, body) in P.items():
 <link rel="alternate" hreflang="en" href="{SITE}{URL[key]['en']}">
 <link rel="alternate" hreflang="es" href="{SITE}{URL[key]['es']}">
 <link rel="alternate" hreflang="x-default" href="{SITE}{URL[key]['en']}">
+<meta name="google-adsense-account" content="ca-pub-3874096224702184">
 <meta name="theme-color" content="#121018">
 {ICON}
 <link rel="stylesheet" href="/paginas.css">

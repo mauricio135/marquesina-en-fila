@@ -28,7 +28,7 @@ La guía, las ideas, las preguntas y la privacidad se escriben en `herramientas/
 
 ## Anuncios
 
-Se activan en `ads.js` con el ID de editor y los bloques de AdSense. Mientras el ID esté vacío no se carga nada de Google. Nunca van en la sala ni en la marquesina: por eso los anuncios automáticos tienen que quedar apagados en AdSense.
+Se activan en `ads.js` con los números de los bloques de AdSense (`SLOTS`). Mientras estén vacíos no se carga nada de Google. El sitio se verifica con `ads.txt` y con la etiqueta `google-adsense-account` de cada página. Nunca van en la sala ni en la marquesina: por eso los anuncios automáticos tienen que quedar apagados en AdSense.
 
 ## Créditos
 
