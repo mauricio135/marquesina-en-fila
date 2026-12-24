@@ -13,6 +13,7 @@
     document.querySelector('meta[name=description]').content = T('pageDesc');
     document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); });
     document.querySelectorAll('[data-a]').forEach(e => e.setAttribute('aria-label', T(e.dataset.a)));
+    document.querySelectorAll('[data-es]').forEach(e => { e.dataset.en ||= e.getAttribute('href'); e.href = e.dataset[lang]; });
     $('reloj').textContent = T(reloj);
     $('sala-titulo').textContent = T(owner ? 'inviteTitle' : 'joinTitle');
     [...$('lugares').children].forEach((b, i) => b.setAttribute('aria-label', T('spot')(i + 1)));
@@ -20,14 +21,15 @@
   const now = () => Date.now() + offset + nudge;
 
   function readHash() {
-    const p = new URLSearchParams(location.hash.slice(1)), t = M.clean((p.get('t') || '').slice(0, 80));
+    const p = new URLSearchParams(location.hash.slice(1));
+    if (Object.hasOwn(L, p.get('l'))) lang = p.get('l');
+    const t = M.clean((p.get('t') || '').slice(0, 80));
     if (!t) return false;
     cfg.t = t;
     cfg.n = Math.min(20, Math.max(2, parseInt(p.get('n'), 10) || 4));
     cfg.v = Object.hasOwn(SPEEDS, p.get('v')) ? p.get('v') : 'media';
     cfg.c = Object.hasOwn(COLORS, p.get('c')) ? p.get('c') : 'ambar';
-    if (Object.hasOwn(L, p.get('l'))) lang = p.get('l');
-    return true;
+    return !p.has('edit'); // #edit abre el editor ya cargado (página de ideas)
   }
   const link = () => location.href.split('#')[0].split('?')[0] + '#' + new URLSearchParams({ t: M.clean(cfg.t), n: cfg.n, v: cfg.v, c: cfg.c, l: lang });
 
@@ -181,6 +183,6 @@
   });
   function route() { if (playing) stop(); if (readHash()) openRoom(false); else openForm(); }
   addEventListener('popstate', route);
-  if (!readHash()) cfg.t = T('sample');
+  if (!new URLSearchParams(location.hash.slice(1)).get('t')) { readHash(); cfg.t = T('sample'); }
   route(); syncClock();
 })();

@@ -16,7 +16,10 @@ window.IDIOMAS = {
     local: "Using this phone's clock. If you see a jump, tap the screen to adjust it.",
     invite: 'Invite with QR or link', qr: 'QR code to join', share: 'Share link', copied: 'Link copied', shareText: 'Join the marquee:',
     link: 'Link to share', another: 'Make another sign', led: 'Marquee running. Tap for controls.',
-    slower: 'Delay', faster: 'Advance', exit: 'Exit', lang: 'Language'
+    slower: 'Delay', faster: 'Advance', exit: 'Exit', lang: 'Language',
+    how: 'How it works', how1: 'Type your text and choose how many phones you have.', how2: 'The others scan the QR code and each one taps a different number.',
+    how3: 'Hold the phones sideways, edge to edge, and the text runs across all of them.',
+    navGuide: 'Guide', navIdeas: 'Sign ideas', navFaq: 'FAQ', navPrivacy: 'Privacy'
   },
   es: {
     pageTitle: 'Marquesina LED en varios celulares | Phone Marquee',
@@ -34,6 +37,9 @@ window.IDIOMAS = {
     local: 'Usando la hora del celular. Si ves un salto, tocá la pantalla y ajustalo.',
     invite: 'Invitar con QR o link', qr: 'Código QR para sumarse', share: 'Compartir link', copied: 'Link copiado', shareText: 'Sumate a la marquesina:',
     link: 'Link para compartir', another: 'Armar otro cartel', led: 'Marquesina en marcha. Tocá para ver los controles.',
-    slower: 'Atrasar', faster: 'Adelantar', exit: 'Salir', lang: 'Idioma'
+    slower: 'Atrasar', faster: 'Adelantar', exit: 'Salir', lang: 'Idioma',
+    how: 'Cómo funciona', how1: 'Escribí el texto y elegí cuántos celulares son.', how2: 'Los demás escanean el QR y cada uno toca un número distinto.',
+    how3: 'Pongan los celulares acostados, borde con borde, y el texto pasa por todos.',
+    navGuide: 'Guía', navIdeas: 'Ideas de carteles', navFaq: 'Preguntas', navPrivacy: 'Privacidad'
   }
 };

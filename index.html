@@ -8,6 +8,8 @@
 <meta property="og:title" content="Phone Marquee">
 <meta property="og:description" content="One LED sign scrolling across all your phones. Scan, pick your spot and hold it up.">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://phonemarquee.com/">
+<meta property="og:url" content="https://phonemarquee.com/">
 <meta name="theme-color" content="#121018">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23121018'/><g fill='%23ffb020'><circle cx='8' cy='16' r='3'/><circle cx='16' cy='16' r='3'/><circle cx='24' cy='16' r='3'/></g></svg>">
 <style>
@@ -43,6 +45,9 @@ details{border-top:1px solid var(--linea);margin-top:2rem;padding-top:1rem}summa
 #pantalla{position:fixed;inset:0;background:#000}#led{display:block;width:100%;height:100%;cursor:pointer}
 #panel{position:absolute;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94%,26rem);background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:.875rem}
 #panel .fila{justify-content:space-between;margin:.5rem 0}#panel p{margin:0}#ajuste{font-variant-numeric:tabular-nums}
+ol{padding-left:1.25rem;max-width:60ch}li{margin:.35rem 0}
+nav{display:flex;flex-wrap:wrap;gap:0 1.25rem;border-top:1px solid var(--linea);margin-top:2rem;padding-top:.5rem}nav a{color:var(--texto);padding:.625rem 0}
+.ad:not(:empty){margin:2rem 0;min-height:120px}.ad small{display:block;color:var(--suave)}
 .en-pantalla{overflow:hidden}
 </style>
 </head>
@@ -73,7 +78,11 @@ details{border-top:1px solid var(--linea);margin-top:2rem;padding-top:1rem}summa
         <label class="op tono" style="--c:#fff"><input type="radio" name="color" value="blanco" aria-label="White" data-a="white"><span><i></i></span></label></div></fieldset>
       <button class="fuerte" id="listo" data-t="create">Create marquee</button>
     </form>
-    <!-- ANUNCIOS: el bloque va acá, solo en esta pantalla. Nunca dentro de #pantalla. -->
+    <!-- Anuncios: solo en esta pantalla, nunca en #sala ni en #pantalla. Se configuran en ads.js. -->
+    <div class="ad" data-slot="home"></div>
+    <h2 data-t="how">How it works</h2>
+    <ol class="suave"><li data-t="how1">Type your text and choose how many phones you have.</li><li data-t="how2">The others scan the QR code and each one taps a different number.</li><li data-t="how3">Hold the phones sideways, edge to edge, and the text runs across all of them.</li></ol>
+    <nav><a href="/guide/" data-t="navGuide" data-es="/es/guia/">Guide</a><a href="/ideas/" data-t="navIdeas" data-es="/es/ideas/">Sign ideas</a><a href="/faq/" data-t="navFaq" data-es="/es/preguntas/">FAQ</a><a href="/privacy/" data-t="navPrivacy" data-es="/es/privacidad/">Privacy</a></nav>
   </section>
 
   <section id="sala" hidden>
@@ -99,6 +108,6 @@ details{border-top:1px solid var(--linea);margin-top:2rem;padding-top:1rem}summa
   </div>
 </section>
 <noscript>This page needs JavaScript.</noscript>
-<script src="qrcode.js"></script><script src="marquesina.js"></script><script src="idiomas.js"></script><script src="app.js"></script>
+<script src="qrcode.js"></script><script src="marquesina.js"></script><script src="idiomas.js"></script><script src="app.js"></script><script src="ads.js"></script>
 </body>
 </html>

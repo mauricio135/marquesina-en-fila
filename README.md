@@ -20,11 +20,15 @@ Y abrir http://localhost:8000. Las pruebas corren con `node --test`.
 
 ## Publicar
 
-En GitHub: Settings → Pages → Deploy from a branch → `main`, carpeta `/ (root)`.
+Netlify publica solo cada cambio que llega a `main`, en https://phonemarquee.com. Cada publicación gasta créditos del plan, así que conviene juntar cambios.
+
+## Páginas de contenido
+
+La guía, las ideas, las preguntas y la privacidad se escriben en `herramientas/paginas.py`. Después de editarlo: `python3 herramientas/paginas.py`.
 
 ## Anuncios
 
-El lugar está marcado con un comentario `ANUNCIOS` en `index.html`, en la pantalla donde se arma el cartel.
+Se activan en `ads.js` con el ID de editor y los bloques de AdSense. Mientras el ID esté vacío no se carga nada de Google. Nunca van en la sala ni en la marquesina: por eso los anuncios automáticos tienen que quedar apagados en AdSense.
 
 ## Créditos
 
