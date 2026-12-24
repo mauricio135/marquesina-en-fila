@@ -109,8 +109,8 @@ P['privacy', 'en'] = ('Privacy policy', 'What Phone Marquee stores, what it does
 <p>There are no accounts. The text of your sign travels in the part of the link after the # symbol, which browsers do not send to the server. Anyone you give the link to can read it, and so can the service you use to send it.</p>
 <h2>What is stored on your device</h2>
 <p>If you change the language, your browser remembers that choice. You can delete it by clearing the site data.</p>
-<h2>Hosting</h2>
-<p>The site is hosted by Netlify, which processes technical data such as your IP address and browser type to deliver the pages and keep them secure. See <a href="https://www.netlify.com/privacy/">Netlify's privacy statement</a>.</p>
+<h2>Hosting and visit counts</h2>
+<p>The site is hosted by Cloudflare, which processes technical data such as your IP address and browser type to deliver the pages and keep them secure. We also use Cloudflare to count visits and see which pages and countries they come from. That measurement does not use cookies. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
 <h2>Advertising</h2>
 <p>This site may show ads from Google AdSense to cover its costs. When it does:</p>
 <ul><li>Third-party vendors, including Google, use cookies to show ads based on your earlier visits to this and other websites.</li><li>Google and its partners may place and read cookies in your browser, or use web beacons and IP addresses to collect information.</li><li>You can turn off personalized ads in <a href="https://adssettings.google.com/">Google's Ads Settings</a>, or opt out of other vendors at <a href="https://www.aboutads.info/">aboutads.info</a>.</li><li>Where the law requires it, you will be asked for consent first.</li></ul>
@@ -123,8 +123,8 @@ P['privacy', 'es'] = ('Política de privacidad', 'Qué guarda Phone Marquee, qu�
 <p>No hay cuentas. El texto del cartel viaja en la parte del link que va después del signo #, y los navegadores no mandan esa parte al servidor. Lo puede leer cualquiera a quien le pases el link, y también el servicio que uses para mandarlo.</p>
 <h2>Lo que queda en tu dispositivo</h2>
 <p>Si cambiás el idioma, tu navegador recuerda la elección. Se borra limpiando los datos del sitio.</p>
-<h2>Alojamiento</h2>
-<p>El sitio está alojado en Netlify, que procesa datos técnicos, como tu dirección IP y el tipo de navegador, para mostrar las páginas y mantenerlas seguras. Más información en la <a href="https://www.netlify.com/privacy/">declaración de privacidad de Netlify</a>.</p>
+<h2>Alojamiento y conteo de visitas</h2>
+<p>El sitio está alojado en Cloudflare, que procesa datos técnicos, como tu dirección IP y el tipo de navegador, para mostrar las páginas y mantenerlas seguras. También usamos Cloudflare para contar las visitas y saber qué páginas se ven y desde qué países. Esa medición no usa cookies. Más información en la <a href="https://www.cloudflare.com/privacypolicy/">política de privacidad de Cloudflare</a>.</p>
 <h2>Publicidad</h2>
 <p>Este sitio puede mostrar anuncios de Google AdSense para cubrir sus costos. En ese caso:</p>
 <ul><li>Otros proveedores, incluido Google, usan cookies para mostrar anuncios según tus visitas anteriores a este y otros sitios.</li><li>Google y sus socios pueden guardar y leer cookies en tu navegador, o usar balizas web y direcciones IP para recopilar información.</li><li>Podés desactivar los anuncios personalizados en la <a href="https://adssettings.google.com/">configuración de anuncios de Google</a>, o los de otros proveedores en <a href="https://www.aboutads.info/">aboutads.info</a>.</li><li>Donde la ley lo exige, primero se te pide consentimiento.</li></ul>

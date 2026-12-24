@@ -2,5 +2,9 @@
   // Cloudflare sirve esta carpeta tal cual, sin código de servidor.
   "name": "phonemarquee",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./" }
+  "assets": { "directory": "./" },
+  // El tráfico del dominio entra por acá. www se redirige con una regla en el panel de Cloudflare.
+  "routes": [{ "pattern": "phonemarquee.com/*", "zone_name": "phonemarquee.com" }],
+  "workers_dev": false,
+  "preview_urls": false
 }

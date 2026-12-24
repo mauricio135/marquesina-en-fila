@@ -20,7 +20,7 @@ Y abrir http://localhost:8000. Las pruebas corren con `node --test`.
 
 ## Publicar
 
-Netlify publica solo cada cambio que llega a `main`, en https://phonemarquee.com. Cada publicación gasta créditos del plan, así que conviene juntar cambios.
+Cloudflare Workers publica solo cada cambio que llega a `main`, en https://phonemarquee.com. La configuración está en `wrangler.jsonc`, y `.assetsignore` lista lo que no se publica. El dominio se renueva en Porkbun; los DNS están en Cloudflare.
 
 ## Páginas de contenido
 
