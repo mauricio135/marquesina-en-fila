@@ -1,0 +1,6 @@
+{
+  // Cloudflare sirve esta carpeta tal cual, sin código de servidor.
+  "name": "phonemarquee",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}
